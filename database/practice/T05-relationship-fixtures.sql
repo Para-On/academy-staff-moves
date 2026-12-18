@@ -1,6 +1,6 @@
 -- T05 • Prepared relationship and workflow fixtures for the scratch database.
 -- Run this AFTER your own teams and employees DDL, and after inserting teams 101-103 and employees 11 and 12:
---   docker compose exec -T db mysql -u learner -p scratch < database/practice/T05-relationship-fixtures.sql
+--   docker compose exec -T db sh -c 'MYSQL_PWD=$MYSQL_PASSWORD mysql -u learner scratch' < database/practice/T05-relationship-fixtures.sql
 -- It assumes your tables are named teams and employees, each with a BIGINT primary key id.
 DROP TABLE IF EXISTS practice_assignments;
 DROP TABLE IF EXISTS practice_transfers;
