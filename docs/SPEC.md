@@ -9,7 +9,7 @@ HR must move an employee without overwriting past reporting lines. The employee 
 
 Employee 11 or 12 can view their own profile and history, browse teams and request their own transfer. HR reviewer 21 reads records and decides only. Administrator 31 maintains employees and teams. Auditor 41 reads records and history only. All four roles are company-scoped.
 
-Employee 11 Lea Tan (E011, lea@example.test) and 12 Nico Uy (E012, nico@example.test) both belong to Ops 101 since 1 January 2026. Finance 102 accepts moves. Legal 103 is closed to moves. In Bamboo, Lea belongs to Finance and only Bamboo has team 199. Cedar has lookup teams but no employees or transfers. Use the controlled business date 15 June 2026. All unqualified examples start in Acacia. Reset before each independent scenario. Use three isolated MySQL schemas. Credentials, routing, audit writer, lookups and authenticated sessions are supplied in the future starter.
+Employee 11 Lea Tan (E011, lea@example.test) and 12 Nico Uy (E012, nico@example.test) both belong to Ops 101 since 1 January 2026. Finance 102 accepts moves. Legal 103 is closed to moves. In Bamboo, Lea belongs to Finance and only Bamboo has team 199. Cedar has lookup teams but no employees or transfers. Use the controlled business date 15 June 2026. All unqualified examples start in Acacia. Reset before each independent scenario. Use three isolated MySQL schemas. Credentials, routing, audit writer, lookups and authenticated sessions are supplied in the starter.
 
 ## Data dictionary
 
