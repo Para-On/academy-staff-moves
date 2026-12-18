@@ -78,9 +78,9 @@ Write one additive migration, V3, that creates a new practice_directory table sh
 
 ### T08 • Validate the employee
 
-Implement a normalized unique code check in the employee service and write a failing unit test. Trace the supplied relationship and deactivation rules.
+Implement the normalized unique email check (SM-01) in the employee service and write a failing unit test. Trace the supplied relationship and deactivation rules.
 
-**Acceptance** • AC01–03. Accept a fresh code, reject a normalized duplicate, and demonstrate the provided dependency guard. No write on error.
+**Acceptance** • AC01–03. Accept a fresh email, reject a normalized duplicate such as “ LEA@example.test ”, and demonstrate the provided dependency guard. No write on error.
 
 **Evidence** • JUnit tests before and after, service diff.
 
