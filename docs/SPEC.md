@@ -9,7 +9,7 @@ HR must move an employee without overwriting past reporting lines. The employee 
 
 Employee 11 or 12 can view their own profile and history, browse teams and request their own transfer. HR reviewer 21 reads records and decides only. Administrator 31 maintains employees and teams. Auditor 41 reads records and history only. All four roles are company-scoped.
 
-Employee 11 Lea Tan (E011, lea@example.test) and 12 Nico Uy (E012, nico@example.test) both belong to Ops 101 since 1 January 2026. Finance 102 accepts moves. Legal 103 is closed to moves. In Bamboo, Lea belongs to Finance and only Bamboo has team 199. Cedar has lookup teams but no employees or transfers. Use the controlled business date 15 June 2026. All unqualified examples start in Acacia. Reset before each independent scenario. Use three isolated MySQL schemas. Credentials, routing, audit writer, lookups and authenticated sessions are supplied in the future starter.
+Employee 11 Lea Tan (E011, lea@example.test) and 12 Nico Uy (E012, nico@example.test) both belong to Ops 101 since 1 January 2026. Finance 102 accepts moves. Legal 103 is closed to moves. In Bamboo, Lea belongs to Finance and only Bamboo has team 199. Cedar has lookup teams but no employees or transfers. Use the controlled business date 15 June 2026. All unqualified examples start in Acacia. Reset before each independent scenario. Use three isolated MySQL schemas. Credentials, routing, audit writer, lookups and authenticated sessions are supplied in the starter.
 
 ## Data dictionary
 
@@ -30,9 +30,9 @@ Use the common /api prefix. GET /employees and GET /employees/{id} serve the dir
 
 **SM-03** • POST /transfers takes targetTeamId and reason. Derive source from the open assignment. Reject inactive actors, missing team, closed intake, same-team moves and a second pending request. Pending leaves current membership unchanged.
 
-**SM-04** • POST /transfers/{id}/approve locks the employee and rechecks pending status, source, target intake and open start date. Only one move per business date. Close the old row at today and open the target today. Store APPROVED and one event. Any failed check yields 409 and rolls back.
+**SM-04** • POST /transfers/{id}/approve locks the employee and rechecks pending status, source, target intake and open start date. Only one move per business date. Close the old row at today and open the target today. Store APPROVED and one event. Any failed check yields 409 and rolls back. A target team that is not accepting returns 409 INTAKE_CLOSED.
 
-**SM-05** • POST /transfers/{id}/reject requires reason, records REJECTED and no assignment change. A fresh request is allowed. GET /employees/{id}/assignments returns newest first. GET /transfers filters by status. Terminal actions cannot repeat.
+**SM-05** • POST /transfers/{id}/reject requires reason, records REJECTED and no assignment change. A fresh request is allowed. GET /employees/{id}/assignments (supplied) returns newest first. GET /transfers filters by status. Terminal actions cannot repeat.
 
 **SM-06** • Directory shows code, name, email and current team. Team list shows intake and active count. The employee screen shows source, target, reason and a dated membership timeline. The reviewer sees the current source again before confirming. Preserve keyboard access, validation feedback, retry and state refresh from the common interface.
 
