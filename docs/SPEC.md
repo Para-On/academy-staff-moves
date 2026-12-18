@@ -30,9 +30,9 @@ Use the common /api prefix. GET /employees and GET /employees/{id} serve the dir
 
 **SM-03** • POST /transfers takes targetTeamId and reason. Derive source from the open assignment. Reject inactive actors, missing team, closed intake, same-team moves and a second pending request. Pending leaves current membership unchanged.
 
-**SM-04** • POST /transfers/{id}/approve locks the employee and rechecks pending status, source, target intake and open start date. Only one move per business date. Close the old row at today and open the target today. Store APPROVED and one event. Any failed check yields 409 and rolls back.
+**SM-04** • POST /transfers/{id}/approve locks the employee and rechecks pending status, source, target intake and open start date. Only one move per business date. Close the old row at today and open the target today. Store APPROVED and one event. Any failed check yields 409 and rolls back. A target team that is not accepting returns 409 INTAKE_CLOSED.
 
-**SM-05** • POST /transfers/{id}/reject requires reason, records REJECTED and no assignment change. A fresh request is allowed. GET /employees/{id}/assignments returns newest first. GET /transfers filters by status. Terminal actions cannot repeat.
+**SM-05** • POST /transfers/{id}/reject requires reason, records REJECTED and no assignment change. A fresh request is allowed. GET /employees/{id}/assignments (supplied) returns newest first. GET /transfers filters by status. Terminal actions cannot repeat.
 
 **SM-06** • Directory shows code, name, email and current team. Team list shows intake and active count. The employee screen shows source, target, reason and a dated membership timeline. The reviewer sees the current source again before confirming. Preserve keyboard access, validation feedback, retry and state refresh from the common interface.
 

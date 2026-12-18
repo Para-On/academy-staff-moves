@@ -34,6 +34,17 @@ class TrainingApi {
         return Rows.camel(store.row("select * from employees where id=?",id));
     }
 
+    /** Supplied read for SM-05: the employee's team history, newest first. Employees see only their own. */
+    @GetMapping("/employees/{id}/assignments")
+    Object history(@SessionAttribute Actor actor, @PathVariable long id,
+            @RequestParam(defaultValue="0") int page, @RequestParam(defaultValue="20") int size) {
+        store.allowRead(actor,id);
+        store.row("select id from employees where id=?",id);
+        return Paging.page(db, "a.id, a.employee_id, a.team_id, t.code team_code, t.name team_name, a.starts_on, a.ends_on, a.transfer_id",
+                "from assignments a join teams t on t.id=a.team_id where a.employee_id=?", "a.starts_on desc, a.id desc",
+                List.of(id), page, size);
+    }
+
     @PutMapping("/employees/{id}")
     @Allow("admin")
     @Transactional

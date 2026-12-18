@@ -77,4 +77,15 @@ class SuppliedPathsTest {
         assertEquals(404, employee.get("/employees/12").status());
         assertTrue(employee.get("/nope").body().contains("\"code\":\"NOT_FOUND\""));
     }
+    @Test void historyIsNewestFirstAndScoped() throws Exception {
+        lab.in("acacia", () -> lab.db.update("insert into assignments(employee_id,team_id,starts_on,ends_on) values(11,102,'2025-06-01','2026-01-01')"));
+        var own = new LabClient(port).as("acacia", 11).get("/employees/11/assignments");
+        assertEquals(200, own.status(), own.body());
+        assertTrue(own.body().contains("\"total\":2"), own.body());
+        assertTrue(own.body().indexOf("\"startsOn\":\"2026-01-01\"") < own.body().indexOf("\"startsOn\":\"2025-06-01\""), own.body());
+        assertTrue(own.body().contains("\"teamCode\"") && own.body().contains("\"endsOn\":\"2026-01-01\""), own.body());
+        assertEquals(404, new LabClient(port).as("acacia", 11).get("/employees/12/assignments").status());
+        assertEquals(200, new LabClient(port).as("acacia", 41).get("/employees/12/assignments").status());
+        assertEquals(404, new LabClient(port).as("acacia", 31).get("/employees/999/assignments").status());
+    }
 }
